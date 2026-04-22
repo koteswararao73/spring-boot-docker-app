@@ -1,4 +1,4 @@
-FROM openjdk:8-alpine
-ADD **/*.jar koti.jar 
-CMD  ["java","-jar","./koti.jar"]
-EXPOSE 8080
+FROM eclipse-temurin:17-jdk-jammy
+WORKDIR /app
+COPY target/spring-boot-docker-app.jar app.jar
+ENTRYPOINT ["java","-jar","app.jar"]
